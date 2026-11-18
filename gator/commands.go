@@ -27,9 +27,9 @@ func (c *commands) run(s *state, cmd command) error {
 func (c *commands) register(name string, f func(*state, command) error) {
 	if _, ok := c.cmds[name]; !ok {
 		c.cmds[name] = f
-		fmt.Printf("\nCommand %s has been added", name)
+		fmt.Printf("Command %s has been added \n", name)
 		return
 	}
-	fmt.Printf("\nCommand %s already exist", name)
+	fmt.Printf("Command %s already exist\n", name)
 
 }
