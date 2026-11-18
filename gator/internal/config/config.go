@@ -8,16 +8,12 @@ import (
 
 const configFileName = ".gatorconfig.json"
 
-
-
 type Config struct {
-    DbURL          		  string `json:"db_url"` 
-    CurrentUser           string `json:"current_user_name"` 
+	DbURL       string `json:"db_url"`
+	CurrentUser string `json:"current_user_name"`
 }
 
-
-
-func getConfigFilePath() (string, error){
+func getConfigFilePath() (string, error) {
 
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
@@ -28,9 +24,9 @@ func getConfigFilePath() (string, error){
 	return configPath, nil
 }
 
-func write(cfg Config) error{
+func write(cfg Config) error {
 	// get configPath
-	configPath, err := getConfigFilePath() 
+	configPath, err := getConfigFilePath()
 	if err != nil {
 		return err
 	}
@@ -41,49 +37,47 @@ func write(cfg Config) error{
 		return err
 	}
 
-	// write to the file 
+	// write to the file
 	err = os.WriteFile(configPath, data, 0644)
 	if err != nil {
 		return err
 	}
- 	return  nil
+	return nil
 }
-
-
 
 func Read() (Config, error) {
 	// get configPath
-	configPath, err := getConfigFilePath() 
+	configPath, err := getConfigFilePath()
 	if err != nil {
 		return Config{}, err
 	}
 
-	// Read form file 
+	// Read form file
 	data, err := os.ReadFile(configPath)
 	if err != nil {
 		return Config{}, err
 	}
-	
+
 	// unmarchal the json to the struct
-	var config Config 
+	var config Config
 	err = json.Unmarshal(data, &config)
 
 	if err != nil {
 		return Config{}, err
 	}
 
-	return  config, nil
+	return config, nil
 }
 func (c *Config) SetUser(newUser string) error {
-    updatedConfig := *c
-    updatedConfig.CurrentUser = newUser
+	updatedConfig := *c
+	updatedConfig.CurrentUser = newUser
 
-    if err := write(updatedConfig); err != nil {
-        return err
-    }
+	if err := write(updatedConfig); err != nil {
+		return err
+	}
 
-    *c = updatedConfig
-    return nil
+	*c = updatedConfig
+	return nil
 }
 
 // This version of the function is not safe since it change the value of the config struct and if the write to file fail the file and the currecnt loaded config would be diffrent
