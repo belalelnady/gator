@@ -1,10 +1,28 @@
 package main
 
 import (
+	"log"
 	"fmt"
-	"os"
+	"github.com/belalelnady/gator/internal/config"
 )
 
 func main() {
-	fmt.Println(os.UserHomeDir())
+	cfg, err := config.Read()
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(cfg)
+	
+	err = cfg.SetUser("belal")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+
+	cfg, err = config.Read()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(cfg)
 }

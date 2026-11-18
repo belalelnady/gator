@@ -2,10 +2,8 @@ package config
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
-
-	
+	"path/filepath"
 )
 
 const configFileName = ".gatorconfig.json"
@@ -25,7 +23,8 @@ func getConfigFilePath() (string, error){
 	if err != nil {
 		return "", err
 	}
-	configPath := fmt.Sprintf("%s/%s", homeDir, configFileName)
+	// used filepath.Join() instead of Sprintf() for windows compatabilty
+	configPath := filepath.Join(homeDir, configFileName)
 	return configPath, nil
 }
 
@@ -75,13 +74,25 @@ func Read() (Config, error) {
 
 	return  config, nil
 }
-
 func (c *Config) SetUser(newUser string) error {
-	c.CurrentUser = newUser
+    updatedConfig := *c
+    updatedConfig.CurrentUser = newUser
 
-	err := write(*c)
-	if err != nil {
-		return err
-	}
-	return nil
+    if err := write(updatedConfig); err != nil {
+        return err
+    }
+
+    *c = updatedConfig
+    return nil
 }
+
+// This version of the function is not safe since it change the value of the config struct and if the write to file fail the file and the currecnt loaded config would be diffrent
+// func (c *Config) SetUser(newUser string) error {
+// 	c.CurrentUser = newUser
+
+// 	err := write(*c)
+// 	if err != nil {
+// 		return err
+// 	}
+// 	return nil
+// }
