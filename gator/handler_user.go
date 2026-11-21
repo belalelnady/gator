@@ -50,3 +50,16 @@ func handlerRegister(s *state, cmd command) error {
 	return nil
 
 }
+
+
+func handlerReset(s *state, cmd command) error {
+	
+	err := s.db.TruncateUsers(context.Background())
+		if err != nil {
+		return fmt.Errorf("couldn't delete all users: %w", err)
+	}
+
+	fmt.Println("All USERS HAVE BEEN DELETED")
+	return nil
+
+}
