@@ -16,12 +16,10 @@ func handlerLogin(s *state, cmd command) error {
 	}
 
 	//check if the user already exits
-	currentUser, err:= s.db.GetUser(context.Background(), cmd.args[0])
+	currentUser, err := s.db.GetUser(context.Background(), cmd.args[0])
 	if err != nil {
 		return err
 	}
-
-
 
 	err = s.cfg.SetUser(currentUser.Name)
 	if err != nil {
@@ -51,15 +49,47 @@ func handlerRegister(s *state, cmd command) error {
 
 }
 
-
 func handlerReset(s *state, cmd command) error {
-	
-	err := s.db.TruncateUsers(context.Background())
-		if err != nil {
+
+	err := s.db.DeleteUsers(context.Background())
+	if err != nil {
 		return fmt.Errorf("couldn't delete all users: %w", err)
 	}
 
 	fmt.Println("All USERS HAVE BEEN DELETED")
+	return nil
+
+}
+
+func handlerUsers(s *state, cmd command) error {
+
+	users, err := s.db.GetUsers(context.Background())
+	if err != nil {
+		return err
+	}
+
+	for _, user := range users {
+		current := " (current)"
+
+		if user.Name != s.cfg.CurrentUser {
+			current = ""
+		}
+
+		fmt.Printf("* %s%s\n", user.Name, current)
+	}
+
+	return nil
+
+}
+
+func handlerAgg(s *state, cmd command) error {
+
+	feed, err := fetchFeed(context.Background(), "https://www.wagslane.dev/index.xml")
+	if err != nil {
+		return fmt.Errorf("couldn't fetch feed: %w", err)
+	}
+	fmt.Printf("Feed: %+v\n", feed)
+
 	return nil
 
 }
