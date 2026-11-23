@@ -17,6 +17,12 @@ func handlerFeeds(s *state, cmd command) error {
 		return  fmt.Errorf("error getting the feeds: %w", err)
 	}
 	
+	if len(feeds) == 0 {
+		fmt.Println("No feeds found.")
+		return nil
+	}
+
+
 	for _, feed := range feeds {
 		fmt.Printf("* ID:            %s\n", feed.ID)
 		fmt.Printf("* Name:          %s\n", feed.FeedName)
