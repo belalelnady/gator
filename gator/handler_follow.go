@@ -14,7 +14,7 @@ func handlerFollow(s *state, cmd command) error {
 		return fmt.Errorf("Missing Deed URl \n")
 	}
 
-	// Get URl from the terminal
+	// Get feed by URl from the terminal
 	feed, err := s.db.GetFeedByURL(context.Background(), cmd.args[0])
 	if err != nil {
 		return err
@@ -26,11 +26,8 @@ func handlerFollow(s *state, cmd command) error {
 		return err
 	}
 
-	//Create a struct for the follow
-	followParam := database.CreateFeedFollowParams{ID: uuid.New(), CreatedAt: time.Now(), UpdatedAt: time.Now(), UserID: currentUser.ID, FeedID: feed.ID}
-
 	//create new record
-	follow, err := s.db.CreateFeedFollow(context.Background(), followParam)
+	follow, err := createFeedFollow(s , currentUser.ID, feed.ID)
 	if err != nil {
 		return fmt.Errorf("error Creating new follow: %w", err)
 	}
@@ -38,4 +35,19 @@ func handlerFollow(s *state, cmd command) error {
 	fmt.Printf("user %s is now following %s \n", follow.UserName, follow.FeedName)
 
 	return nil
+}
+
+func createFeedFollow(s *state, userID uuid.UUID, feedID uuid.UUID) (database.CreateFeedFollowRow, error) {
+
+	timeNow := time.Now()
+	//create new record
+	params := database.CreateFeedFollowParams{  
+		ID: uuid.New(), 
+		CreatedAt: timeNow, 
+		UpdatedAt: timeNow, 
+		UserID: userID, 
+		FeedID: feedID}
+
+
+	return s.db.CreateFeedFollow(context.Background(), params)
 }
