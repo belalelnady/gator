@@ -13,3 +13,9 @@ SELECT
 FROM feeds as f 
 INNER JOIN users as u
     ON f.user_id = u.id;
+
+
+-- name: GetFeedByURL :one
+SELECT *
+FROM feeds 
+WHERE url = $1;
