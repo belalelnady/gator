@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func handlerFollow(s *state, cmd command) error {
+func handlerFollow(s *state, cmd command, user database.User) error {
 
 	if 1 != len(cmd.args) {
 		return fmt.Errorf("Missing Deed URl \n")
@@ -20,14 +20,8 @@ func handlerFollow(s *state, cmd command) error {
 		return err
 	}
 
-	//current user
-	currentUser, err := s.db.GetUser(context.Background(), s.cfg.CurrentUser)
-	if err != nil {
-		return err
-	}
-
 	//create new record
-	follow, err := createFeedFollow(s , currentUser.ID, feed.ID)
+	follow, err := createFeedFollow(s , user.ID, feed.ID)
 	if err != nil {
 		return fmt.Errorf("error Creating new follow: %w", err)
 	}
