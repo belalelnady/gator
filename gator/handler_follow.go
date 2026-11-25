@@ -11,7 +11,7 @@ import (
 func handlerFollow(s *state, cmd command, user database.User) error {
 
 	if 1 != len(cmd.args) {
-		return fmt.Errorf("Missing Deed URl \n")
+		return fmt.Errorf("Missing Feed URl \n")
 	}
 
 	// Get feed by URl from the terminal
