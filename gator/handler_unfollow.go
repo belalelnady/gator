@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"github.com/belalelnady/gator/internal/database"
-
 )
 
 func handlerUnfollow(s *state, cmd command, user database.User) error {
@@ -29,4 +28,3 @@ func handlerUnfollow(s *state, cmd command, user database.User) error {
 
 	return nil
 }
-

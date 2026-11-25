@@ -21,7 +21,7 @@ func handlerFollow(s *state, cmd command, user database.User) error {
 	}
 
 	//create new record
-	follow, err := createFeedFollow(s , user.ID, feed.ID)
+	follow, err := createFeedFollow(s, user.ID, feed.ID)
 	if err != nil {
 		return fmt.Errorf("error Creating new follow: %w", err)
 	}
@@ -35,13 +35,12 @@ func createFeedFollow(s *state, userID uuid.UUID, feedID uuid.UUID) (database.Cr
 
 	timeNow := time.Now()
 	//create new record
-	params := database.CreateFeedFollowParams{  
-		ID: uuid.New(), 
-		CreatedAt: timeNow, 
-		UpdatedAt: timeNow, 
-		UserID: userID, 
-		FeedID: feedID}
-
+	params := database.CreateFeedFollowParams{
+		ID:        uuid.New(),
+		CreatedAt: timeNow,
+		UpdatedAt: timeNow,
+		UserID:    userID,
+		FeedID:    feedID}
 
 	return s.db.CreateFeedFollow(context.Background(), params)
 }

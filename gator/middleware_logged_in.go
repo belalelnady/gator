@@ -1,6 +1,6 @@
 package main
 
-import(
+import (
 	"context"
 	"github.com/belalelnady/gator/internal/database"
 )

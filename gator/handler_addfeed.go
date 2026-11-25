@@ -24,7 +24,7 @@ func handlerAddfeed(s *state, cmd command, user database.User) error {
 	}
 
 	//create new follow feed record
-	_, err = createFeedFollow(s , user.ID, feed.ID)
+	_, err = createFeedFollow(s, user.ID, feed.ID)
 
 	fmt.Printf("Created Feed Record : %+v\n", feed)
 	return nil
