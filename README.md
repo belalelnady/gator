@@ -1,13 +1,3 @@
-What have I learned in this project
-- using sqlc, goose and how go conenct to postgres
-- using context.Context
-- handling xml
-- function wrapping & adapter
-- closures
-- Types : 
-    - sql.NullString
-    - sql.NullTime
-
 # Gator
 
 Gator is a command-line RSS feed aggregator written in Go. It allows users to follow RSS feeds, collect posts in a PostgreSQL database, and browse the latest posts directly from the terminal.
