@@ -19,6 +19,6 @@ INNER JOIN feeds AS f
 INNER JOIN feed_follows AS ff
     ON f.id = ff.feed_id
 WHERE ff.user_id = $1
-ORDER BY p.published_at DESC 
+ORDER BY p.created_At DESC 
 LIMIT $2;
 
